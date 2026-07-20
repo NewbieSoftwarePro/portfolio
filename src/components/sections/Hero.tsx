@@ -2,12 +2,12 @@ import { FaGithub, FaLinkedin } from "react-icons/fa";
 
 const socialLinks = [
   {
-    href: "https://github.com/",
+    href: "https://github.com/NewbieSoftwarePro",
     label: "GitHub",
     icon: FaGithub,
   },
   {
-    href: "https://linkedin.com/in/",
+    href: "https://linkedin.com/in/wajihaaslam/",
     label: "LinkedIn",
     icon: FaLinkedin,
   },
