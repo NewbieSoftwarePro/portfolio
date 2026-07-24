@@ -21,7 +21,7 @@ const inputClasses =
 
 export default function Contact() {
   const [submitState, setSubmitState] = useState<
-    "idle" | "submitting" | "success"
+    "idle" | "submitting" | "success" | "error"
   >("idle");
 
   const {
@@ -35,12 +35,23 @@ export default function Contact() {
 
   const onSubmit = async (data: ContactFormData) => {
     setSubmitState("submitting");
-    // TODO (Task 4): replace with real API call to /api/contact
-    console.log("Contact form submitted:", data);
-    await new Promise((resolve) => setTimeout(resolve, 800));
-    setSubmitState("success");
-    reset();
-    setTimeout(() => setSubmitState("idle"), 4000);
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+
+      if (!res.ok) throw new Error("Submission failed");
+
+      setSubmitState("success");
+      reset();
+      setTimeout(() => setSubmitState("idle"), 4000);
+    } catch (error) {
+      console.error("Failed to submit contact form:", error);
+      setSubmitState("error");
+      setTimeout(() => setSubmitState("idle"), 5000);
+    }
   };
 
   return (
@@ -163,6 +174,12 @@ export default function Contact() {
           {submitState === "success" && (
             <p className="text-sm text-[#10B981] text-center">
               Message sent successfully!
+            </p>
+          )}
+
+          {submitState === "error" && (
+            <p className="text-sm text-red-500 text-center">
+              Something went wrong. Please try again in a moment.
             </p>
           )}
         </form>
